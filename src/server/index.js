@@ -1,6 +1,9 @@
 var app = require("express")();
 var http = require("http").createServer(app);
-var io = require("socket.io")(http);
+// Socket.IO 3+ refuses cross-origin clients unless the origin is listed.
+var io = require("socket.io")(http, {
+  cors: { origin: process.env.CLIENT_ORIGIN || "http://localhost:3000" },
+});
 
 io.on("connection", (socket) => {
   console.log("a user connected");
